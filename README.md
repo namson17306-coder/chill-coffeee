@@ -47,8 +47,11 @@ Chill Coffee/
 2. Mở trực tiếp file `index.html` bằng trình duyệt (hoặc dùng tiện ích **Live Server** trong VS Code để trải nghiệm tốt hơn).
 3. Không cần cài đặt `node_modules` hay chạy bước build.
 
-## link github
+## link web
 1. https://namson17306-coder.github.io/chill-coffeee/
+
+## link github
+
 
 ## Cách deploy miễn phí
 
