@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill Coffee — Một tách cà phê, một khoảng lặng</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='8' fill='%234B2E1E'/%3E%3Cpath d='M13 11C13 9.2 14.5 8.5 14.5 6.8C14.5 5.4 13.4 4.5 13.4 3.5M18.5 11C18.5 9 20.2 8.2 20.2 6.2C20.2 4.7 19 3.8 19 2.5M24 11C24 9.3 25.3 8.7 25.3 7.1C25.3 5.8 24.2 5 24.2 4' stroke='%23F5EBDD' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M8 14.5H25V20.5C25 25.1944 21.1944 29 16.5 29C11.8056 29 8 25.1944 8 20.5V14.5Z' stroke='%23F5EBDD' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M25 16.5H27.2C29.0225 16.5 30.5 17.9775 30.5 19.8C30.5 21.6225 29.0225 23.1 27.2 23.1H25' stroke='%23F5EBDD' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M6 31.5H27' stroke='%23F5EBDD' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#8B5A2B',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#683D0F',
+            'secondary': '#4B2E1E',
+            'on-secondary': '#F5EBDD',
+            'surface': '#F5EBDD',
+            'on-surface': '#4B2E1E',
+            'surface-card': '#E8D5BC',
+            'on-surface-card': '#4B2E1E',
+            'surface-elevated': '#F9EFE1',
+            'on-surface-elevated': '#4B2E1E',
+            'on-surface-muted': '#51443A',
+            'outline': '#CEC5B8',
+            'outline-strong': '#B9A89B',
+            'accent-gold': '#C68B3A',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+            'section': '80px',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'serif'],
+            'headline': ['"Playfair Display"', 'serif'],
+            'title': ['"Playfair Display"', 'serif'],
+            'body': ['"Poppins"', 'sans-serif'],
+            'label': ['"Poppins"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'card-hover': '250ms',
+            'drawer-slide': '250ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'card-hover': '0ms',
+            'drawer-slide': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+            'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-50 bg-secondary text-on-secondary border-b border-primary-hover">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="flex items-center justify-between h-20 gap-sm sm:gap-md">
+
+          <a href="#trang-chu" class="inline-flex items-center gap-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-secondary rounded-sm">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0 text-on-secondary">
+              <path d="M13 11C13 9.2 14.5 8.5 14.5 6.8C14.5 5.4 13.4 4.5 13.4 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M18.5 11C18.5 9 20.2 8.2 20.2 6.2C20.2 4.7 19 3.8 19 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M24 11C24 9.3 25.3 8.7 25.3 7.1C25.3 5.8 24.2 5 24.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M8 14.5H26V21.5C26 26.4706 21.9706 30.5 17 30.5C12.0294 30.5 8 26.4706 8 21.5V14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M26 16.5H28.5C30.433 16.5 32 18.067 32 20C32 21.933 30.433 23.5 28.5 23.5H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M6 33H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-secondary leading-none whitespace-nowrap">Chill Coffee</span>
+              <span class="hidden sm:block font-label text-label-sm text-surface-card whitespace-nowrap">Rang mộc &amp; Tĩnh lặng</span>
+            </div>
+          </a>
+
+          <div class="hidden md:flex items-center gap-xl">
+            <nav aria-label="Điều hướng chính" class="flex items-center gap-lg">
+              <a href="#trang-chu" class="font-label text-label-lg text-on-secondary hover:text-surface-card transition-colors duration-state-change ease-state-change whitespace-nowrap">Trang chủ</a>
+              <a href="#menu" class="font-label text-label-lg text-on-secondary hover:text-surface-card transition-colors duration-state-change ease-state-change whitespace-nowrap">Menu</a>
+              <a href="#ve-chung-toi" class="font-label text-label-lg text-on-secondary hover:text-surface-card transition-colors duration-state-change ease-state-change whitespace-nowrap">Về chúng tôi</a>
+              <a href="#lien-he" class="font-label text-label-lg text-on-secondary hover:text-surface-card transition-colors duration-state-change ease-state-change whitespace-nowrap">Liên hệ</a>
+            </nav>
+
+            <a href="#lien-he" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-secondary">
+              <span>Đặt bàn</span>
+            </a>
+          </div>
+
+          <div class="flex md:hidden items-center gap-sm shrink-0">
+            <a href="#lien-he" class="inline-flex items-center justify-center px-md py-2 rounded-md bg-primary text-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-primary-hover">
+              <span>Đặt bàn</span>
+            </a>
+
+            <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu điều hướng" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary-hover text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-secondary">
+              <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" hidden aria-label="Menu di động" class="md:hidden bg-secondary border-t border-primary-hover px-md py-md">
+        <div class="flex flex-col gap-sm">
+          <a href="#trang-chu" class="mobile-nav-link px-sm py-2 rounded-sm font-label text-label-lg text-on-secondary hover:bg-primary-hover">Trang chủ</a>
+          <a href="#menu" class="mobile-nav-link px-sm py-2 rounded-sm font-label text-label-lg text-on-secondary hover:bg-primary-hover">Menu</a>
+          <a href="#ve-chung-toi" class="mobile-nav-link px-sm py-2 rounded-sm font-label text-label-lg text-on-secondary hover:bg-primary-hover">Về chúng tôi</a>
+          <a href="#lien-he" class="mobile-nav-link px-sm py-2 rounded-sm font-label text-label-lg text-on-secondary hover:bg-primary-hover">Liên hệ</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <section id="trang-chu" class="relative overflow-hidden bg-secondary">
+        <img src="assets/images/banner.jpg" alt="Tách cà phê nóng bốc khói trên bàn gỗ dưới ánh nắng sớm" class="absolute inset-0 w-full h-full object-cover">
+
+        <div class="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/75 to-secondary/45" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-3xl md:py-section">
+          <div class="max-w-2xl flex flex-col gap-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-secondary text-balance">
+              Một tách cà phê, một khoảng lặng
+            </h1>
+
+            <p class="font-body text-body-lg text-surface-elevated text-pretty max-w-prose">
+              Giữa nhịp sống vội vã, Chill Coffee giữ lại chút nắng mai, hương cà phê rang mộc dịu nhẹ và một góc bàn gỗ đủ bình yên cho những câu chuyện chậm rãi.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <a href="#menu" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-secondary">
+                <span>Xem menu</span>
+              </a>
+
+              <a href="#lien-he" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md border border-on-secondary bg-secondary/40 text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-secondary hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-secondary">
+                <span>Đặt bàn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ve-chung-toi" class="py-2xl md:py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+
+            <div class="lg:col-span-6">
+              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-outline bg-surface-card">
+                <img src="assets/images/cauchuyen.jpg" alt="Không gian nội thất gỗ ấm cúng đầy nắng tại Chill Coffee" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-md">
+              <span class="font-label text-label-md text-primary-hover">Câu chuyện của Chill Coffee</span>
+
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Góc hiên nhỏ giữ trọn hương cà phê mộc
+              </h2>
+
+              <p class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+                Chill Coffee ra đời từ mong muốn tạo nên một chốn dừng chân mộc mạc giữa lòng thành phố. Chúng tôi chọn lọc từng mẻ hạt Robusta và Arabica từ cao nguyên Lâm Đồng, rang mộc vừa tới để giữ vị ngọt hậu tự nhiên.
+              </p>
+
+              <p class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+                Dù bạn ghé qua vào buổi sớm để bắt đầu ngày làm việc hay tìm một buổi chiều đọc sách yên tĩnh, luôn có một tách cà phê ấm và một góc hiên ngập nắng chờ sẵn.
+              </p>
+
+              <div class="grid grid-cols-2 gap-md pt-sm">
+                <div class="rounded-lg bg-surface-card p-md border border-outline">
+                  <span class="block font-headline text-headline-md text-on-surface-card tabular-nums">100%</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Hạt rang mộc nguyên chất</span>
+                </div>
+                <div class="rounded-lg bg-surface-card p-md border border-outline">
+                  <span class="block font-headline text-headline-md text-on-surface-card tabular-nums">07:00 – 22:00</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Mở cửa mọi ngày trong tuần</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="py-2xl md:py-section bg-surface-elevated border-y border-outline">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-sm max-w-xl">
+              <span class="font-label text-label-md text-primary-hover">Thực đơn đặc trưng</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Menu nổi bật
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
+              Sáu thức uống được yêu thích nhất tại Chill Coffee, pha chế thủ công theo khẩu vị cân bằng và dịu nhẹ.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/caphesua.jpg" alt="Cà phê sữa Chill Coffee" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Cà phê sữa</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">35.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Robusta rang mộc pha phin chậm rãi, hòa cùng sữa đặc béo thơm và đá viên trong veo.
+                </p>
+              </div>
+            </article>
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/bacxiu.jpg" alt="Bạc xỉu ba tầng" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Bạc xỉu</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">39.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Sữa tươi thanh mát cân bằng vị đắng nhẹ của cà phê phin và lớp bọt sữa mịn màng.
+                </p>
+              </div>
+            </article>
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/latte.jpg" alt="Latte nóng trong tách gốm" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Latte</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">49.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Espresso Arabica Cầu Đất kết hợp lớp sữa đánh bọt mịn màng và hương caramel nhẹ.
+                </p>
+              </div>
+            </article>
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/tradaocamsa.jpg" alt="Trà đào cam sả mát lạnh" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Trà đào cam sả</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">39.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Trà đen ủ lạnh thanh khiết cùng đào giòn ngọt, cam vàng tươi và hương sả dịu nhẹ.
+                </p>
+              </div>
+            </article>
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/coldbrew.jpg" alt="Cold Brew" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Cold Brew</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">45.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Cà phê ủ lạnh 18 giờ mang vị chua thanh của trái cây chín và hậu vị ngọt dịu.
+                </p>
+              </div>
+            </article>
+
+            <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                <img src="assets/images/matchalatte.jpg" alt="Matcha Latte đá" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                <header class="flex items-baseline justify-between gap-sm">
+                  <h3 class="font-title text-title-lg text-on-surface-card">Matcha Latte</h3>
+                  <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">49.000đ</span>
+                </header>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Bột trà xanh Nhật Bản đánh mịn cùng sữa tươi thanh béo, hậu vị ngọt dịu và thư thái.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div id="full-menu-grid" hidden class="flex flex-col gap-2xl pt-lg border-t border-outline">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-primary-hover">Chill Coffee</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Thực đơn mở rộng &amp; Đồ ăn nhẹ</h3>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h4 class="font-headline text-headline-md text-on-surface border-b border-outline pb-sm">CÀ PHÊ</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/capheden.jpg" alt="Cà phê đen" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Cà phê đen</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">30.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Cà phê phin nguyên bản đậm đà, giữ trọn hương thơm rang mộc thuần khiết.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/caphemuoi.jpg" alt="Cà phê muối" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Cà phê muối</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">42.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Đặc sản xứ Huế với lớp kem muối béo mặn dịu nhẹ phủ trên nền cà phê đậm đà.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/capuchino.jpg" alt="Cappuccino" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Cappuccino</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">49.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Bọt sữa dày mịn hòa cùng espresso nóng ấm, rắc nhẹ bột cacao nguyên chất.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h4 class="font-headline text-headline-md text-on-surface border-b border-outline pb-sm">TRÀ</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/travai.jpg" alt="Trà vải" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Trà vải</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">39.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Trà ô long thanh mát kết hợp trái vải ngọt giòn và hương thơm dịu nhẹ.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/tradau.jpg" alt="Trà dâu" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Trà dâu</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">42.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Trà hoa quả chua ngọt tự nhiên với dâu tây Đà Lạt tươi mát.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/traxoai.jpg" alt="Trà xoài" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Trà xoài</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">42.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Trà xanh nhài kết hợp xoài chín vàng thơm lừng, giải nhiệt ngày nắng.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h4 class="font-headline text-headline-md text-on-surface border-b border-outline pb-sm">THỨC UỐNG KHÁC</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/cacaotrasua.jpg" alt="Cacao sữa" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Cacao sữa</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">42.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Cacao nguyên chất hòa quyện sữa đặc và sữa tươi ấm áp, đậm vị.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/sinhtobo.jpg" alt="Sinh tố bơ" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Sinh tố bơ</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">45.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Bơ sáp dẻo mịn xay cùng sữa tươi, béo ngậy và mát lành.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/nuocepcam.jpg" alt="Nước ép cam" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Nước ép cam</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">35.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Cam tươi ép nguyên chất mỗi ngày, giữ trọn vị ngọt thanh tự nhiên.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h4 class="font-headline text-headline-md text-on-surface border-b border-outline pb-sm">BÁNH &amp; ĐỒ ĂN NHẸ</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/banhngotlanh.jpg" alt="Bánh ngọt lạnh" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Bánh ngọt lạnh</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">45.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Tiramisu &amp; mousse mịn mát, tan nhẹ đầu lưỡi khi dùng kèm cà phê.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/banhnuong.jpg" alt="Bánh nướng" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Bánh nướng</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">35.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Croissant bơ nướng mới mỗi sáng, vỏ giòn rụm nhiều lớp thơm lừng.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/hathuongduong.jpg" alt="Hạt hướng dương" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Hạt hướng dương</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">20.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Hạt rang giòn bùi vừa vị, nhâm nhi cùng trà và những buổi trò chuyện dài.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/khoga.jpg" alt="Khô gà lá chanh" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Khô gà lá chanh</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">35.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Sợi gà xé giòn thơm hương lá chanh, vị cay nhẹ rất hợp cho khách ngồi lâu.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/khoaitaychien.jpg" alt="Khoai tây chiên" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Khoai tây chiên</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">39.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Khoai chiên vàng giòn nóng hổi, ăn vặt lý tưởng khi làm việc hoặc họp nhóm.</p>
+                  </div>
+                </article>
+
+                <article class="group flex flex-col h-full rounded-lg bg-surface-card text-on-surface-card border border-outline overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:scale-[1.02]">
+                  <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
+                    <img src="assets/images/sandwich.jpg" alt="Bánh mì kẹp Sandwich" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                  </div>
+                  <div class="flex flex-col flex-1 justify-between p-lg gap-sm">
+                    <header class="flex items-baseline justify-between gap-sm">
+                      <h5 class="font-title text-title-lg text-on-surface-card">Bánh mì kẹp (Sandwich)</h5>
+                      <span class="font-body text-title-md text-primary-hover tabular-nums shrink-0">45.000đ</span>
+                    </header>
+                    <p class="font-body text-body-sm text-on-surface-muted text-pretty">Sandwich nướng giòn nhân trứng, rau xanh và sốt béo nhẹ, chắc bụng cho buổi làm việc dài.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-sm">
+            <button id="toggle-full-menu" type="button" aria-expanded="false" aria-controls="full-menu-grid" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md border border-secondary bg-transparent text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+              <span id="toggle-full-menu-label">Xem thêm thực đơn</span>
+              <span id="toggle-full-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-2xl md:py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-sm max-w-xl">
+            <span class="font-label text-label-md text-primary-hover">Cảm nhận từ khách ghé quán</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Đánh giá khách hàng
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+
+            <article class="flex flex-col justify-between h-full rounded-lg bg-surface-card text-on-surface-card p-lg gap-md border border-outline">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-primary-hover" aria-label="Đánh giá 5 trên 5 sao">
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-card text-pretty">
+                  &ldquo;Không gian yên tĩnh, ánh nắng buổi sáng chiếu qua khung cửa gỗ rất dễ chịu. Bạc xỉu ở đây thơm và vừa miệng, ngồi làm việc cả buổi vẫn thoải mái.&rdquo;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-strong">
+                <span class="font-body text-label-lg text-on-surface-card">Nguyễn Minh Anh</span>
+                <span class="font-body text-label-sm text-on-surface-muted">Thiết kế đồ họa</span>
+              </footer>
+            </article>
+
+            <article class="flex flex-col justify-between h-full rounded-lg bg-surface-card text-on-surface-card p-lg gap-md border border-outline">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-primary-hover" aria-label="Đánh giá 5 trên 5 sao">
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-card text-pretty">
+                  &ldquo;Mình thích nhất món Cold Brew cam vàng và nhạc acoustic nhẹ nhàng của quán. Bạn pha chế rất thân thiện, nhớ cả khẩu vị ít đường của khách quen.&rdquo;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-strong">
+                <span class="font-body text-label-lg text-on-surface-card">Trần Hoàng Nam</span>
+                <span class="font-body text-label-sm text-on-surface-muted">Khách quen cuối tuần</span>
+              </footer>
+            </article>
+
+            <article class="flex flex-col justify-between h-full rounded-lg bg-surface-card text-on-surface-card p-lg gap-md border border-outline">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-xs text-primary-hover" aria-label="Đánh giá 5 trên 5 sao">
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                  <span class="material-symbols-outlined icon-filled text-[20px]">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-card text-pretty">
+                  &ldquo;Quán có góc ban công nhiều cây xanh rất mát. Trà đào cam sả thanh mát, không bị ngọt gắt. Chắc chắn sẽ quay lại cùng bạn bè.&rdquo;
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-sm border-t border-outline-strong">
+                <span class="font-body text-label-lg text-on-surface-card">Lê Thảo Vy</span>
+                <span class="font-body text-label-sm text-on-surface-muted">Độc giả yêu sách</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="lien-he" class="py-2xl md:py-section bg-surface-elevated border-t border-outline">
+        <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col gap-xl">
+          <div class="flex flex-col gap-sm max-w-xl">
+            <span class="font-label text-label-md text-primary-hover">Chill Coffee</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Liên hệ và đặt bàn trực tuyến
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+            <div class="lg:col-span-6 flex flex-col justify-between gap-lg rounded-xl bg-surface-card p-lg sm:p-xl border border-outline">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-primary-hover mt-1 shrink-0" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-title text-title-md text-on-surface-card">Địa chỉ quán</h3>
+                    <p class="font-body text-body-md text-on-surface-muted">77 Nguyễn Huệ, TP. Huế</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-primary-hover mt-1 shrink-0" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-title text-title-md text-on-surface-card">Giờ mở cửa</h3>
+                    <p class="font-body text-body-md text-on-surface-muted tabular-nums">07:00 – 22:00 hằng ngày (Thứ 2 – Chủ nhật)</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-primary-hover mt-1 shrink-0" aria-hidden="true">call</span>
+                  <div class="flex flex-col gap-xs">
+                    <h3 class="font-title text-title-md text-on-surface-card">Điện thoại</h3>
+                    <p class="font-body text-body-md text-on-surface-muted tabular-nums">0234 3829 456</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-surface p-md border border-outline-strong flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-on-surface">Sơ đồ đường đi (Minh họa)</span>
+                  <span class="font-label text-label-sm text-primary-hover">TP. Huế</span>
+                </div>
+                <svg viewBox="0 0 420 180" class="w-full h-44 rounded-md bg-surface-elevated border border-outline" role="img" aria-label="Sơ đồ vị trí minh họa của Chill Coffee tại 77 Nguyễn Huệ, TP. Huế">
+                  <line x1="0" y1="60" x2="420" y2="60" stroke="#CEC5B8" stroke-width="10"></line>
+                  <line x1="0" y1="130" x2="420" y2="130" stroke="#CEC5B8" stroke-width="8"></line>
+                  <line x1="120" y1="0" x2="120" y2="180" stroke="#CEC5B8" stroke-width="8"></line>
+                  <line x1="290" y1="0" x2="290" y2="180" stroke="#CEC5B8" stroke-width="10"></line>
+                  <rect x="20" y="75" width="80" height="40" rx="6" fill="#E8D5BC"></rect>
+                  <text x="140" y="54" fill="#51443A" font-family="Poppins, sans-serif" font-size="10" font-weight="500">Đ. Nguyễn Huệ</text>
+                  <text x="140" y="124" fill="#51443A" font-family="Poppins, sans-serif" font-size="10" font-weight="500">Đ. Hai Bà Trưng</text>
+                  <circle cx="210" cy="60" r="14" fill="#E8D5BC" stroke="#8B5A2B" stroke-width="2"></circle>
+                  <circle cx="210" cy="60" r="6" fill="#4B2E1E"></circle>
+                  <rect x="150" y="18" width="120" height="24" rx="6" fill="#4B2E1E"></rect>
+                  <text x="210" y="34" text-anchor="middle" fill="#F5EBDD" font-family="Poppins, sans-serif" font-size="11" font-weight="600">Chill Coffee (77)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 rounded-xl bg-surface-card p-lg sm:p-xl border border-outline flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md text-on-surface-card">Đặt bàn trước</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">
+                  Nhập thông tin của bạn để Chill Coffee giữ góc bàn yên tĩnh hoặc bàn nhóm.
+                </p>
+              </div>
+
+              <form id="booking-form" class="flex flex-col gap-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <label for="guest-name" class="font-label text-label-md text-on-surface-card">Họ và tên</label>
+                    <input id="guest-name" type="text" required placeholder="VD: Nguyễn Văn A" class="w-full rounded-md border border-outline-strong bg-on-primary px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <label for="guest-phone" class="font-label text-label-md text-on-surface-card">Số điện thoại</label>
+                    <input id="guest-phone" type="tel" required placeholder="VD: 0901 234 567" class="w-full rounded-md border border-outline-strong bg-on-primary px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-primary">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <label for="booking-time" class="font-label text-label-md text-on-surface-card">Thời gian dự kiến</label>
+                    <input id="booking-time" type="text" placeholder="VD: 19:00 hôm nay" class="w-full rounded-md border border-outline-strong bg-on-primary px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <label for="guest-count" class="font-label text-label-md text-on-surface-card">Số khách</label>
+                    <select id="guest-count" class="w-full rounded-md border border-outline-strong bg-on-primary px-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                      <option value="">Chọn số khách</option>
+                      <option value="1-2">1 – 2 người (Góc yên tĩnh)</option>
+                      <option value="3-4">3 – 4 người (Bàn gỗ)</option>
+                      <option value="5+">Từ 5 người trở lên</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="booking-note" class="font-label text-label-md text-on-surface-card">Ghi chú thêm</label>
+                  <textarea id="booking-note" rows="2" placeholder="VD: Gần cửa sổ, bàn có ổ cắm..." class="w-full rounded-md border border-outline-strong bg-on-primary px-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-primary"></textarea>
+                </div>
+
+                <button type="submit" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span>Gửi yêu cầu đặt bàn</span>
+                </button>
+
+                <p id="booking-feedback" hidden class="rounded-md bg-surface px-md py-sm font-body text-body-sm text-on-surface border border-primary" role="status">
+                  Cảm ơn bạn! Yêu cầu đặt bàn đã được ghi nhận (biểu mẫu minh họa).
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-secondary text-on-secondary border-t border-primary-hover">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl pb-xl border-b border-primary-hover">
+          <div class="md:col-span-5 flex flex-col gap-md">
+            <div class="inline-flex items-center gap-sm">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0 text-on-secondary">
+                <path d="M13 11C13 9.2 14.5 8.5 14.5 6.8C14.5 5.4 13.4 4.5 13.4 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M18.5 11C18.5 9 20.2 8.2 20.2 6.2C20.2 4.7 19 3.8 19 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M24 11C24 9.3 25.3 8.7 25.3 7.1C25.3 5.8 24.2 5 24.2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M8 14.5H26V21.5C26 26.4706 21.9706 30.5 17 30.5C12.0294 30.5 8 26.4706 8 21.5V14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+                <path d="M26 16.5H28.5C30.433 16.5 32 18.067 32 20C32 21.933 30.433 23.5 28.5 23.5H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M6 33H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-headline text-title-lg text-on-secondary">Chill Coffee</span>
+            </div>
+            <p class="font-body text-body-sm text-surface-card max-w-sm text-pretty">
+              Một tách cà phê, một khoảng lặng giữa lòng thành phố. Hẹn gặp bạn mỗi ngày từ 07:00 đến 22:00.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-on-secondary">Khám phá</h3>
+            <nav aria-label="Liên kết chân trang" class="flex flex-col gap-xs">
+              <a href="#trang-chu" class="font-body text-body-sm text-surface-card hover:text-on-secondary">Trang chủ</a>
+              <a href="#menu" class="font-body text-body-sm text-surface-card hover:text-on-secondary">Menu nổi bật</a>
+              <a href="#ve-chung-toi" class="font-body text-body-sm text-surface-card hover:text-on-secondary">Về chúng tôi</a>
+              <a href="#lien-he" class="font-body text-body-sm text-surface-card hover:text-on-secondary">Liên hệ &amp; Đặt bàn</a>
+            </nav>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-on-secondary">Mạng xã hội</h3>
+            <p class="font-body text-body-sm text-surface-card">Theo dõi những mẻ rang mới và câu chuyện cuối tuần của Chill Coffee.</p>
+            <div class="flex flex-wrap items-center gap-sm pt-xs">
+              <a href="#lien-he" aria-label="Facebook Chill Coffee (liên hệ)" class="inline-flex items-center gap-xs px-md py-2 rounded-md bg-primary-hover text-on-primary font-label text-label-md hover:bg-primary transition-colors duration-state-change ease-state-change">
+                Facebook
+              </a>
+              <a href="#lien-he" aria-label="Instagram Chill Coffee (liên hệ)" class="inline-flex items-center gap-xs px-md py-2 rounded-md bg-primary-hover text-on-primary font-label text-label-md hover:bg-primary transition-colors duration-state-change ease-state-change">
+                Instagram
+              </a>
+              <a href="#lien-he" aria-label="TikTok Chill Coffee (liên hệ)" class="inline-flex items-center gap-xs px-md py-2 rounded-md bg-primary-hover text-on-primary font-label text-label-md hover:bg-primary transition-colors duration-state-change ease-state-change">
+                TikTok
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-lg flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p class="font-body text-body-sm text-surface-card">© 2026 Chill Coffee. Nội dung và sơ đồ mang tính minh họa.</p>
+          <span class="font-label text-label-sm text-surface-card">77 Nguyễn Huệ, TP. Huế</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+
+      if (toggleBtn && mobileMenu && menuIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            menuIcon.textContent = 'close';
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          }
+        });
+
+        var navLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+        for (var i = 0; i < navLinks.length; i++) {
+          navLinks[i].addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            menuIcon.textContent = 'menu';
+          });
+        }
+      }
+
+      var bookingForm = document.getElementById('booking-form');
+      var bookingFeedback = document.getElementById('booking-feedback');
+      if (bookingForm && bookingFeedback) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          bookingFeedback.removeAttribute('hidden');
+          bookingForm.reset();
+        });
+      }
+
+      var fullMenuBtn = document.getElementById('toggle-full-menu');
+      var fullMenuGrid = document.getElementById('full-menu-grid');
+      var fullMenuLabel = document.getElementById('toggle-full-menu-label');
+      var fullMenuIcon = document.getElementById('toggle-full-menu-icon');
+      if (fullMenuBtn && fullMenuGrid && fullMenuLabel && fullMenuIcon) {
+        fullMenuBtn.addEventListener('click', function () {
+          var isHidden = fullMenuGrid.hasAttribute('hidden');
+          if (isHidden) {
+            fullMenuGrid.removeAttribute('hidden');
+            fullMenuBtn.setAttribute('aria-expanded', 'true');
+            fullMenuLabel.textContent = 'Thu gọn thực đơn';
+            fullMenuIcon.textContent = 'expand_less';
+          } else {
+            fullMenuGrid.setAttribute('hidden', '');
+            fullMenuBtn.setAttribute('aria-expanded', 'false');
+            fullMenuLabel.textContent = 'Xem thêm thực đơn';
+            fullMenuIcon.textContent = 'expand_more';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
